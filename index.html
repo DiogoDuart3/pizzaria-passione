@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzaria Passione — Pizzas em forno de lenha · Altura, Algarve</title>
+<meta name="description" content="Pizzaria Passione em Altura, Algarve. Pizzas artesanais em forno de lenha, pratos de peixe e carne, esplanada. Rua da Alagoa, Altura. Take-away disponível.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+<style>
+  :root{
+    --verde:#1e3a2f;
+    --verde-escuro:#14281f;
+    --creme:#faf6ef;
+    --creme-2:#f3ecdd;
+    --tomate:#c73e2e;
+    --tomate-escuro:#a83224;
+    --dourado:#c9a227;
+    --texto:#2b2b28;
+    --texto-suave:#6b675e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--texto);background:var(--creme);line-height:1.6}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:var(--verde);color:var(--creme);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .nav-wrap{max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .logo{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;text-decoration:none;letter-spacing:.02em}
+  .logo span{color:var(--dourado)}
+  #menu-toggle{display:none}
+  .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:.4rem;border:0;background:none}
+  .hamburger span{width:24px;height:2px;background:var(--creme);transition:.2s}
+  nav ul{list-style:none;display:none;flex-direction:column;gap:0;width:100%}
+  nav a{display:block;padding:.8rem 1rem;text-decoration:none;font-size:.95rem;font-weight:500;border-top:1px solid rgba(255,255,255,.08)}
+  nav a:hover{color:var(--dourado)}
+  #menu-toggle:checked ~ nav ul{display:flex}
+  nav{width:100%;order:3}
+  @media(min-width:760px){
+    .hamburger{display:none}
+    nav{width:auto;order:0}
+    nav ul{display:flex;flex-direction:row;gap:.25rem}
+    nav a{border:0;padding:.5rem .8rem}
+  }
+  .nav-cta{background:var(--tomate);border-radius:999px;margin:.6rem 1rem}
+  @media(min-width:760px){.nav-cta{margin:0}}
+  .nav-cta:hover{background:var(--tomate-escuro);color:var(--creme)!important}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+    background:linear-gradient(rgba(20,30,24,.62),rgba(20,30,24,.72)),url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1600&q=80') center/cover}
+  .hero-inner{padding:5rem 1.25rem;max-width:760px}
+  .hero p.kicker{text-transform:uppercase;letter-spacing:.35em;font-size:.75rem;color:var(--dourado);margin-bottom:1rem}
+  .hero h1{font-size:clamp(2.4rem,8vw,4.2rem);margin-bottom:1rem}
+  .hero p.lead{font-size:clamp(1rem,2.5vw,1.2rem);color:#eee;margin-bottom:2rem}
+  .btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:.85rem 1.8rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s}
+  .btn-primary{background:var(--tomate);color:#fff}
+  .btn-primary:hover{background:var(--tomate-escuro)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+  /* ---------- Sections ---------- */
+  section{padding:4.5rem 1.25rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 3rem}
+  .section-head .kicker{text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;color:var(--tomate);font-weight:600;margin-bottom:.6rem}
+  .section-head h2{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--verde)}
+  .section-head p{color:var(--texto-suave);margin-top:.8rem}
+
+  /* Sobre */
+  .sobre-grid{display:grid;gap:2.5rem;align-items:center}
+  @media(min-width:820px){.sobre-grid{grid-template-columns:1.1fr 1fr}}
+  .sobre-grid img{border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.18);aspect-ratio:4/3;object-fit:cover}
+  .sobre-txt h3{font-size:1.5rem;color:var(--verde);margin-bottom:1rem}
+  .sobre-txt p{color:var(--texto-suave);margin-bottom:1rem}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:1.5rem}
+  .feat{background:#fff;border-radius:12px;padding:1rem;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .feat .ico{font-size:1.6rem}
+  .feat b{display:block;font-size:.9rem;margin-top:.35rem;color:var(--verde)}
+
+  /* Menu */
+  .menu-sec{background:var(--creme-2)}
+  .menu-grid{display:grid;gap:2.5rem}
+  @media(min-width:820px){.menu-grid{grid-template-columns:1fr 1fr}}
+  .menu-cat h3{font-size:1.35rem;color:var(--verde);border-bottom:2px solid var(--dourado);padding-bottom:.5rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+  .dish{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px dashed rgba(0,0,0,.12)}
+  .dish:last-child{border-bottom:0}
+  .dish b{font-weight:600}
+  .dish small{display:block;color:var(--texto-suave);font-weight:400}
+  .dish .preco{font-weight:600;color:var(--tomate);white-space:nowrap}
+  .menu-nota{text-align:center;color:var(--texto-suave);font-size:.85rem;margin-top:2.5rem}
+
+  /* Galeria */
+  .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .galeria img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;transition:.3s}
+  .galeria img:hover{transform:scale(1.02)}
+
+  /* Info / contacto */
+  .info-sec{background:var(--verde);color:var(--creme)}
+  .info-sec .section-head h2{color:var(--creme)}
+  .info-sec .section-head .kicker{color:var(--dourado)}
+  .info-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.6rem}
+  .card h3{color:var(--dourado);font-size:1.1rem;margin-bottom:.8rem;display:flex;gap:.5rem;align-items:center}
+  .card p,.card li{color:#e8e4da;font-size:.95rem}
+  .card ul{list-style:none}
+  .card li{display:flex;justify-content:space-between;padding:.25rem 0}
+  .card a{color:#fff;text-decoration:none;font-weight:600}
+  .card a:hover{color:var(--dourado)}
+  .mapa{margin-top:2rem;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+  .mapa iframe{display:block;width:100%;height:320px;border:0}
+
+  footer{background:var(--verde-escuro);color:#b9b4a7;text-align:center;padding:1.6rem 1rem;font-size:.85rem}
+  footer a{color:#d8d3c5}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#topo">Pizzaria <span>Passione</span></a>
+    <input type="checkbox" id="menu-toggle" aria-hidden="true">
+    <label class="hamburger" for="menu-toggle" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a class="nav-cta" href="tel:+351968049533">📞 968 049 533</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Altura · Algarve</p>
+      <h1>Pizzaria Passione</h1>
+      <p class="lead">Pizzas artesanais em forno de lenha, ingredientes frescos e uma esplanada acolhedora a dois passos da Praia de Altura.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#menu">Ver o Menu</a>
+        <a class="btn btn-ghost" href="tel:+351968049533">Reservar / Take-away</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">A nossa história</p>
+        <h2>Sabor italiano, coração algarvio</h2>
+      </div>
+      <div class="sobre-grid">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80" alt="Pizza artesanal acabada de sair do forno de lenha" loading="lazy">
+        <div class="sobre-txt">
+          <h3>Do forno de lenha para a sua mesa</h3>
+          <p>Na Pizzaria Passione, cada pizza é estendida à mão e cozida em forno de lenha, como manda a tradição italiana. Massa de fermentação lenta, molho de tomate caseiro e ingredientes escolhidos todos os dias.</p>
+          <p>Para além das pizzas, servimos pratos de peixe fresco e carne grelhada, saladas e sopas caseiras — sempre com o serviço atencioso e rápido que os nossos clientes conhecem.</p>
+          <div class="feats">
+            <div class="feat"><div class="ico">🔥</div><b>Forno de lenha</b></div>
+            <div class="feat"><div class="ico">🌿</div><b>Ingredientes frescos</b></div>
+            <div class="feat"><div class="ico">☀️</div><b>Esplanada</b></div>
+            <div class="feat"><div class="ico">🥡</div><b>Take-away</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-sec">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">O nosso menu</p>
+        <h2>Feito com passione</h2>
+        <p>Uma seleção dos nossos favoritos. Pergunte pelas sugestões do dia!</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-cat">
+          <h3>🍕 Pizzas de forno de lenha</h3>
+          <div class="dish"><div><b>Margherita</b><small>Molho de tomate, mozzarella, manjericão fresco</small></div><div class="preco">8,50 €</div></div>
+          <div class="dish"><div><b>Prosciutto e Funghi</b><small>Fiambre, cogumelos, mozzarella</small></div><div class="preco">9,50 €</div></div>
+          <div class="dish"><div><b>Diavola</b><small>Salame picante, mozzarella, azeitonas</small></div><div class="preco">10,00 €</div></div>
+          <div class="dish"><div><b>Quattro Formaggi</b><small>Mozzarella, gorgonzola, parmesão, queijo de cabra</small></div><div class="preco">10,50 €</div></div>
+          <div class="dish"><div><b>Passione</b><small>A especialidade da casa — pergunte ao chef!</small></div><div class="preco">11,50 €</div></div>
+        </div>
+        <div class="menu-cat">
+          <h3>🐟 Pratos & Saladas</h3>
+          <div class="dish"><div><b>Tamboril grelhado</b><small>Com legumes da época</small></div><div class="preco">14,50 €</div></div>
+          <div class="dish"><div><b>Costeletas de porco grelhadas</b><small>Com salada e batata frita</small></div><div class="preco">11,00 €</div></div>
+          <div class="dish"><div><b>Salada mediterrânica</b><small>Tomate, mozzarella, rúcula, azeitonas</small></div><div class="preco">8,00 €</div></div>
+          <div class="dish"><div><b>Sopa de legumes caseira</b></div><div class="preco">3,50 €</div></div>
+        </div>
+        <div class="menu-cat">
+          <h3>🍰 Sobremesas</h3>
+          <div class="dish"><div><b>Tiramisù caseiro</b></div><div class="preco">4,50 €</div></div>
+          <div class="dish"><div><b>Queijadas</b><small>Doçaria tradicional</small></div><div class="preco">3,00 €</div></div>
+          <div class="dish"><div><b>Panna cotta</b><small>Com frutos vermelhos</small></div><div class="preco">4,00 €</div></div>
+        </div>
+        <div class="menu-cat">
+          <h3>🍷 Bebidas</h3>
+          <div class="dish"><div><b>Sangria da casa</b><small>Tinta, branca ou de espumante (1 L)</small></div><div class="preco">12,00 €</div></div>
+          <div class="dish"><div><b>Vinho da região</b><small>Copo / garrafa</small></div><div class="preco">desde 3,00 €</div></div>
+          <div class="dish"><div><b>Margarita</b></div><div class="preco">6,50 €</div></div>
+        </div>
+      </div>
+      <p class="menu-nota">Preços meramente indicativos — consulte a ementa no restaurante. Temos opções vegetarianas; informe-nos sobre alergias ou intolerâncias.</p>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Galeria</p>
+        <h2>Um cheirinho do que o espera</h2>
+      </div>
+      <div class="galeria">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&q=80" alt="Pizza no forno de lenha" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=1200&q=80" alt="Pizza com ingredientes frescos" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Ambiente acolhedor do restaurante" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="info-sec">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Visite-nos</p>
+        <h2>Onde estamos & horário</h2>
+      </div>
+      <div class="info-grid">
+        <div class="card">
+          <h3>📍 Morada</h3>
+          <p>Rua da Alagoa<br>8950-411 Altura<br>Castro Marim, Algarve</p>
+          <p style="margin-top:.8rem"><a href="https://maps.google.com/?q=Pizzaria+Passione,+Rua+da+Alagoa,+Altura" target="_blank" rel="noopener">Abrir no Google Maps →</a></p>
+        </div>
+        <div class="card">
+          <h3>🕐 Horário</h3>
+          <ul>
+            <li><span>Todos os dias</span></li>
+            <li><span>Almoço</span><span>10:00 – 16:00</span></li>
+            <li><span>Jantar</span><span>19:00 – 00:00</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📞 Contacto</h3>
+          <p>Telefone / Take-away:</p>
+          <p style="margin:.4rem 0 1rem"><a href="tel:+351968049533">+351 968 049 533</a></p>
+          <p><a href="https://www.facebook.com/pizzariapassionealtura/" target="_blank" rel="noopener">Facebook →</a></p>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa — Pizzaria Passione, Altura" src="https://www.google.com/maps?q=Pizzaria+Passione,+Rua+da+Alagoa,+Altura,+Portugal&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Pizzaria Passione · Rua da Alagoa, 8950-411 Altura · <a href="tel:+351968049533">+351 968 049 533</a></p>
+</footer>
+
+</body>
+</html>
